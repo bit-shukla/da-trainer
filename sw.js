@@ -1,6 +1,6 @@
 /* sw.js - makes the app work offline */
-var CACHE = "dat-v1";
-var SHELL = ["./", "index.html", "style.css", "content.js", "engine.js", "app.js", "manifest.json", "icon.svg"];
+var CACHE = "dat-v2";
+var SHELL = ["./", "index.html", "style.css", "content.js", "content2.js", "engine.js", "app.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
