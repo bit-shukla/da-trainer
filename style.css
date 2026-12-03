@@ -101,3 +101,4 @@ nav a.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3p
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.heat{max-width:340px;margin:0 auto}
