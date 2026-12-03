@@ -1,5 +1,5 @@
 /* sw.js - makes the app work offline */
-var CACHE = "dat-v2";
+var CACHE = "dat-v3";
 var SHELL = ["./", "index.html", "style.css", "content.js", "content2.js", "engine.js", "app.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", function (e) {
