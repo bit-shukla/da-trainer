@@ -51,3 +51,4 @@ nav a{flex:1;text-align:center;padding:8px 0 9px;font-size:.72rem;color:var(--mu
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 #toast.show{opacity:1}
 .sheet th,.sheet td{padding:6px 5px;font-size:.78rem}
+.num.tried{background:var(--brand2);color:#fff}
