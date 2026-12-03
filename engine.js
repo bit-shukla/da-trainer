@@ -283,7 +283,7 @@
       case "neg": var x = num(ev(n.a)); return isErr(x) ? x : -x;
       case "call":
         if (!FN[n.f]) return E("#NAME?");
-        return FNn.args.map(ev);
+        return Reflect.get(FN, n.f).call(null, n.args.map(ev));
       case "bin":
         var a = ev(n.a), b = ev(n.b);
         if ((a && a.range) || (b && b.range)) { // element-wise array maths
