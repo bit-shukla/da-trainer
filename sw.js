@@ -1,7 +1,6 @@
 /* sw.js - makes the app work offline */
-var CACHE = "dat-v7";
-var SHELL = ["./", "index.html", "style.css", "content.js", "content2.js", "content3.js", "engine.js", "app.js", "round3.js", "round4.js", "round5.js", "round6.js", "manifest.json", "icon.svg"];
-
+var CACHE = "dat-v8";
+var SHELL = ["./", "index.html", "style.css", "content.js", "content2.js", "content3.js", "content4.js", "engine.js", "app.js", "round3.js", "round4.js", "round5.js", "round6.js", "round7a.js", "round7b.js", "round7c.js", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
