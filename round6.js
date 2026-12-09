@@ -498,22 +498,27 @@
   }
 
   /* ============================================================ ROUTER, HOME CARD, STYLES */
+    /* ============================================================ ROUTER, HOME CARD, STYLES */
   function current() { var h = location.hash || ""; if (h.indexOf("#/r6") !== 0) return null; var p = h.split("?").shift().replace(/^#\/r6\/?/, "").split("/"); return { name: p.shift() || "hub", a: p.shift() }; }
   function render(keep) {
     var c = current(); if (!c) return;
     var v = V.hasOwnProperty(c.name) ? V[c.name] : V.hub, y = window.scrollY;
+    main.classList.remove("r10on");
     main.innerHTML = v.call(null, c.a);
     if (v.after) v.after.call(null, c.a);
-    all("nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === "practice"); });
     window.scrollTo(0, keep ? y : 0);
   }
-  function homeCard() {
-    var h = location.hash || "#/home";
-    if (h !== "#/home" && h !== "#/" && h !== "#") return;
-    if (main.querySelector(".r6home") || !main.querySelector(".hero")) return;
-    var dOk = DRILLS.filter(function (d) { return R.drills[d.id] && R.drills[d.id].ok; }).length;
-    var box = document.createElement("div"); box.className = "card r6home";
-    box.innerHTML = '<div class="row spread nomar"><b>🏋️ Skill hub</b><a href="#/r6">Open ›</a></div><div class="grid3">' +
-      '<a class="tile" href="#/r6/daily">⚡<span>Daily 5</span></a><a class="tile" href="#/r6/gym">🏋️<span>' + dOk + "/" + DRILLS.length + ' drills</span></a><a class="tile" href="#/r6/projects">🏗️<span>Projects</span></a>' +
-      '<a class="tile" href="#/r6/audit">🔬<span>Skill audit</span></a><a class="tile" href="#/r6/syllabus">📚<span>Syllabus</span></a><a class="tile" href="#/r5">🌐<span>Explore</span></a></div>';
-    var anchor = main.querySelector(".cont") || main.
+  var css = document.createElement("style");
+  css.textContent = ".r6tile{display:flex;flex-direction:column;gap:2px;margin:0}.r6tile .big{font-size:1.6rem}" +
+    ".r6chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.r6c{border-radius:10px;padding:2px 9px;font-size:.78rem;font-weight:700;background:var(--line);color:var(--text);white-space:nowrap}.r6c.ok{background:#16A34A;color:#fff}.r6c.ok2{background:#0E9F8E;color:#fff}.r6c.half{background:#F28C28;color:#fff}.r6c.no{background:#DC2626;color:#fff}" +
+    ".r6f select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}.r6sk{padding:11px 14px}.r6row{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:.92rem}" +
+    ".r6stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.r6stats div{text-align:center;background:var(--code);border-radius:10px;padding:8px 4px}.r6stats b{display:block;font-size:1.2rem;color:var(--brand)}.r6stats span{font-size:.72rem;color:var(--muted)}" +
+    ".r6ans{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.r6pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}" +
+    ".r6piece{text-align:left;font:.8rem ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--code);color:var(--text);cursor:pointer;width:100%}.r6piece.on{border-color:var(--brand)}.r6piece.right{background:#16A34A;color:#fff}.r6piece.wrong{background:#DC2626;color:#fff}" +
+    ".r6chip{font:600 .85rem ui-monospace,Menlo,monospace;padding:8px 12px;border-radius:8px;border:1px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer}" +
+    ".r6tpl{line-height:2.1}.r6blank{font:600 .85rem ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:6px;border:1px dashed var(--brand2);background:transparent;color:var(--brand2);cursor:pointer}.r6blank.set{border-style:solid;color:var(--text)}.r6blank.right{background:#16A34A;color:#fff;border-color:#16A34A}.r6blank.wrong{background:#DC2626;color:#fff;border-color:#DC2626}" +
+    ".r6match{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r6match>div{display:flex;flex-direction:column;gap:6px}.r6m{text-align:left;padding:10px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:.85rem;min-height:44px;cursor:pointer}.r6m.sel{border-color:var(--brand2);background:rgba(242,140,40,.15)}.r6m.right{background:#16A34A;border-color:#16A34A;color:#fff}.r6m.wrong{background:#DC2626;border-color:#DC2626;color:#fff}";
+  document.head.appendChild(css);
+  window.addEventListener("hashchange", function () { render(); });
+  if (current()) render();
+})();
