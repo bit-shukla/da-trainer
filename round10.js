@@ -205,9 +205,19 @@
   V.backup.after = function () {
     $("#r10file").onclick = function () { var b = buildBackup(); download(b, "da-trainer-backup_" + stamp() + ".json"); markBackedUp("file"); toast("Backup file downloaded"); setTimeout(render, 300); };
     $("#r10share").onclick = function () {
-      var b = buildBackup(), file = new File([JSON.stringify(b)], "da-trainer-backup_" + stamp() + ".json", { type: "application/json" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "DA Trainer backup" }).then(function () { markBackedUp("share"); toast("Backup shared"); }, function () { /* cancelled */ });
-      else { download(b, file.name); markBackedUp("file"); toast("Sharing is not available here - the file was downloaded instead"); }
+          $("#r10share").onclick = function () {
+      var b = buildBackup(), name = "da-trainer-backup_" + stamp() + ".txt";
+      var file = new File([JSON.stringify(b)], name, { type: "text/plain" });
+      function shareCode() {
+        toCode(b).then(function (code) {
+          if (navigator.share) navigator.share({ title: "DA Trainer backup", text: code }).then(function () { markBackedUp("share"); toast("Backup code shared"); }, function () { download(b, name); markBackedUp("file"); toast("Saved the backup file to Downloads instead"); });
+          else { download(b, name); markBackedUp("file"); toast("Saved the backup file to Downloads"); }
+        });
+      }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "DA Trainer backup" }).then(function () { markBackedUp("share"); toast("Backup shared"); }, function (e) { if (!e || e.name !== "AbortError") shareCode(); });
+      } else shareCode();
+    };
     };
     $("#r10code").onclick = function () {
       toCode(buildBackup()).then(function (code) {
