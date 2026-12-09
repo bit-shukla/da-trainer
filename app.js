@@ -758,7 +758,7 @@
   function route() {
     var h = location.hash || "#/home", path = h.split("?").shift().replace(/^#\//, "").split("/"), q = parseQ(h);
     var name = path.length ? path.shift() : "home", arg = path.shift(), arg2 = path.shift();
-    if (!views.hasOwnProperty(name)) name = "home";
+    if (!views.hasOwnProperty(name)) { if (/^r\d/.test(name)) return; name = "home"; }
     if (name === "practice" && !arg) arg = "sql";
     var v = views[name];
     main.innerHTML = name === "practice" ? v.call(null, arg, q) : v.call(null, arg, arg2);
