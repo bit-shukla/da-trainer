@@ -205,7 +205,6 @@
   V.backup.after = function () {
     $("#r10file").onclick = function () { var b = buildBackup(); download(b, "da-trainer-backup_" + stamp() + ".json"); markBackedUp("file"); toast("Backup file downloaded"); setTimeout(render, 300); };
     $("#r10share").onclick = function () {
-          $("#r10share").onclick = function () {
       var b = buildBackup(), name = "da-trainer-backup_" + stamp() + ".txt";
       var file = new File([JSON.stringify(b)], name, { type: "text/plain" });
       function shareCode() {
@@ -218,7 +217,7 @@
         navigator.share({ files: [file], title: "DA Trainer backup" }).then(function () { markBackedUp("share"); toast("Backup shared"); }, function (e) { if (!e || e.name !== "AbortError") shareCode(); });
       } else shareCode();
     };
-    };
+     
     $("#r10code").onclick = function () {
       toCode(buildBackup()).then(function (code) {
         var box = $("#r10codebox"); box.value = code; box.classList.remove("hide"); box.select();
